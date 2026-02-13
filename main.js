@@ -380,6 +380,11 @@ const generateProphecy = (cards, topic) => {
 // --- COMPONENTS ---
 
 const Card = ({ card, revealed, index, onReveal }) => {
+  // Split name for better display: "Russian (English)" -> ["Russian", "English)"]
+  const parts = card.name.split(' (');
+  const mainTitle = parts[0];
+  const subTitle = parts[1] ? parts[1].replace(')', '') : '';
+
   return (
     <div 
       onClick={() => !revealed && onReveal(index)}
@@ -402,8 +407,9 @@ const Card = ({ card, revealed, index, onReveal }) => {
         <div className="text-emerald-300 animate-pulse">
           {React.cloneElement(card.icon, { size: 48 })}
         </div>
-        <div className="text-xs sm:text-sm text-center font-bold text-slate-200">
-          {card.name}
+        <div className="text-xs sm:text-sm text-center font-bold text-slate-200 flex flex-col items-center gap-0.5">
+          <span className="leading-tight">{mainTitle}</span>
+          {subTitle && <span className="text-[10px] text-emerald-600/80 font-mono uppercase tracking-wide">({subTitle})</span>}
         </div>
       </div>
     </div>
